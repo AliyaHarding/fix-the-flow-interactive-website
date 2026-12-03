@@ -7,8 +7,9 @@
     <title>Visual Thinking - Tekenmethodes</title>
     <link rel="icon" href="assets/Logo.png" type="x-icon/image">
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
     <link rel="stylesheet" href="https://lyannebos.github.io/look-and-feel-styleguide/styleguide-visual-thinking.css">
+    <script src="script.js" defer></script>
+    <script src="filterScript.js" defer></script>
 
 </head>
 
@@ -53,14 +54,15 @@
                     alt="filter icon"></button>
             <ul popover id="categories" class="fliter-menu">
                 <button popovertarget="categories"><img src="assets/close.svg" alt="close filter"></button>
-                <li><button class="category"><img src="assets/bekijk-alles.svg" alt="bekijk alles category" width="60px">
+                <li><button class="category all"><img src="assets/bekijk-alles.svg" alt="bekijk alles category"
+                            width="60px">
                         Bekijk alles</button></li>
-                <li><button class="category"><img src="assets/op-vraag.svg" alt="op vraag category" width="60px">Op
+                <li><button class="category op-vraag"><img src="assets/op-vraag.svg" alt="op vraag category" width="60px">Op
                         vraag</button></li>
-                <li><button class="category"><img src="assets/leren-over-jezelf-en-reflecteren.svg"
+                <li><button class="category reflecteren" id="reflecterenBtn"><img src="assets/leren-over-jezelf-en-reflecteren.svg"
                             alt="leren over jezelf en reflecteren category" width="60px">Leren over jezelf en
                         reflecteren</button></li>
-                <li><button class="category"><img src="assets/onderzoeken-en-begrijpen.svg"
+                <li><button class="category onderzoeken" id="onderzoekenBtn"><img src="assets/onderzoeken-en-begrijpen.svg"
                             alt="onderzoeken-en-begrijpen category" width="60px">Onderzoeken en begrijpen</button></li>
                 <li><button class="category"><img src="assets/creatief-denken.svg" alt="creatief-denken category"
                             width="60px">Creatief denken</button></li>
@@ -73,111 +75,94 @@
                             width="60px"> Leren over anderen</button></li>
             </ul>
         </div>
-        <h2 class="category-title">Leren over jezelf en reflecteren</h2>
-        
+        <h2 class="category-title reflecteren hidden">Leren over jezelf en reflecteren</h2>
+        <h2 class="category-title onderzoeken hidden">Onderzoeken en begrijpen</h2>
+                
         <iframe width="100%" height="300" src="https://www.youtube.com/embed/UQa9sK42OOM?si=i2ohIZ9D7JKS34dD"
             title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <section class="category-grid" id="tekenmethodes">
-            <article>
-                <img src="assets/roadmap.svg" alt="Route langs activiteiten en uitdagingen naar een doelwit">
-                <a href="#"><h3>Roadmap</h3></a>
-            </article>
-            <article>
-                <img src="assets/points.svg" alt="Onderwerp in het midden, met vakken voor een gezichtspunt, uitleg en een vraag of zorg">
-                <a href="#"><h3>Cirkel van gezichtspunten</h3></a>
-            </article>
-            <article>
-                <img src="assets/5-years.svg" alt="Persoon met ruimte voor wat je over vijf jaar denkt, ziet, zegt, voelt, doet en kunt">
-                <a href="#"><h3>Over 5 jaar</h3></a>
-            </article>
-            <article>
-                <img src="assets/diversity-circle.svg" alt="Cirkel met acht aspecten van identiteit en een buitenring voor hun zichtbaarheid">
-                <a href="#"><h3>Diversiteitscirkel</h3></a>
-            </article>
-            <article>
-                <img src="assets/metafoor.svg" alt="Voorbeelden van beeldmetaforen, zoals een raket, tandwielen en een kruispunt">
-                <a href="#"><h3>Metafoor</h3></a>
-            </article>
-            <article>
-                <img src="assets/kwaliteiten.svg" alt="Drieluik waarin een nieuwsgierige ontwerper vragen stelt en een nieuw perspectief ontdekt">
-                <a href="#"><h3>Kwalitieten tekenen</h3></a>
-            </article>
-            <article>
-                <img src="assets/gebruiksaanweizing.svg" alt="Zelfportret met een rolmodel, toekomstplannen, dromen, vaardigheden en eigenschappen">
-                <a href="#"><h3>Mijn gebruiksaanwijzing</h3></a>
-            </article>
-            <article>
-                <img src="assets/stop-start-continue.svg" alt="Tabel met plakbriefjes in de kolommen Stop, Start en Doorgaan">
-                <a href="#"><h3>Stop-start-doorgaan</h3></a>
-            </article>
-            <article>
-                <img src="assets/stroomschema.svg" alt="Afstudeerschema met deelstappen voor onderzoeken, schrijven en presenteren">
-                <a href="#"><h3>Stroomschema</h3></a>
-            </article>
-            <article class="category-quote theme-01"><h2>Welke methodes kan ik gebruiken om een reflectief vakproces visueel te maken?</h2></article>
-            <article>
-                <img src="assets/reflect-on-situation.svg" alt="Persoon wijst naar een scherm met de tekst ‘Mijn presentatie’">
-                <a href="#"><h3>Reflecteren op een situatie</h3></a>
-            </article>
-            <article>
-                <img src="assets/sketchnote-on-wall.svg" alt="Muurtekening met een titel en genummerde punten rond een centraal beeld">
-                <a href="#"><h3>Sketchnote op de muur</h3></a>
-            </article>
-        </section>
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="category-intro reflecteren hidden"></iframe>
 
-               <h2 class="category-title">Onderzoeken en begrijpen</h2>
-        
-        <iframe width="100%" height="300" src="https://www.youtube.com/embed/UQa9sK42OOM?si=i2ohIZ9D7JKS34dD"
-            title="YouTube video player" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="100%" height="300" src="https://www.youtube.com/embed/yr-rRMElLFg?si=IzRYIHChWqnOD7xo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="category-intro onderzoeken hidden"></iframe>
         <section class="category-grid" id="tekenmethodes">
-            <article>
+            <article class="reflecteren onderzoeken">
                 <img src="assets/roadmap.svg" alt="Route langs activiteiten en uitdagingen naar een doelwit">
-                <a href="#"><h3>Roadmap</h3></a>
+                <a href="#">
+                    <h3>Roadmap</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/points.svg" alt="Onderwerp in het midden, met vakken voor een gezichtspunt, uitleg en een vraag of zorg">
-                <a href="#"><h3>Cirkel van gezichtspunten</h3></a>
+            <article class="reflecteren">
+                <img src="assets/points.svg"
+                    alt="Onderwerp in het midden, met vakken voor een gezichtspunt, uitleg en een vraag of zorg">
+                <a href="#">
+                    <h3>Cirkel van gezichtspunten</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/5-years.svg" alt="Persoon met ruimte voor wat je over vijf jaar denkt, ziet, zegt, voelt, doet en kunt">
-                <a href="#"><h3>Over 5 jaar</h3></a>
+            <article class="reflecteren">
+                <img src="assets/5-years.svg"
+                    alt="Persoon met ruimte voor wat je over vijf jaar denkt, ziet, zegt, voelt, doet en kunt">
+                <a href="#">
+                    <h3>Over 5 jaar</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/diversity-circle.svg" alt="Cirkel met acht aspecten van identiteit en een buitenring voor hun zichtbaarheid">
-                <a href="#"><h3>Diversiteitscirkel</h3></a>
+            <article class="reflecteren">
+                <img src="assets/diversity-circle.svg"
+                    alt="Cirkel met acht aspecten van identiteit en een buitenring voor hun zichtbaarheid">
+                <a href="#">
+                    <h3>Diversiteitscirkel</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/metafoor.svg" alt="Voorbeelden van beeldmetaforen, zoals een raket, tandwielen en een kruispunt">
-                <a href="#"><h3>Metafoor</h3></a>
+            <article class="onderzoeken">
+                <img src="assets/metafoor.svg"
+                    alt="Voorbeelden van beeldmetaforen, zoals een raket, tandwielen en een kruispunt">
+                <a href="#">
+                    <h3>Metafoor</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/kwaliteiten.svg" alt="Drieluik waarin een nieuwsgierige ontwerper vragen stelt en een nieuw perspectief ontdekt">
-                <a href="#"><h3>Kwalitieten tekenen</h3></a>
+            <article class="reflecteren">
+                <img src="assets/kwaliteiten.svg"
+                    alt="Drieluik waarin een nieuwsgierige ontwerper vragen stelt en een nieuw perspectief ontdekt">
+                <a href="#">
+                    <h3>Kwalitieten tekenen</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/gebruiksaanweizing.svg" alt="Zelfportret met een rolmodel, toekomstplannen, dromen, vaardigheden en eigenschappen">
-                <a href="#"><h3>Mijn gebruiksaanwijzing</h3></a>
+            <article class="reflecteren">
+                <img src="assets/gebruiksaanweizing.svg"
+                    alt="Zelfportret met een rolmodel, toekomstplannen, dromen, vaardigheden en eigenschappen">
+                <a href="#">
+                    <h3>Mijn gebruiksaanwijzing</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/stop-start-continue.svg" alt="Tabel met plakbriefjes in de kolommen Stop, Start en Doorgaan">
-                <a href="#"><h3>Stop-start-doorgaan</h3></a>
+            <article class="reflecteren">
+                <img src="assets/stop-start-continue.svg"
+                    alt="Tabel met plakbriefjes in de kolommen Stop, Start en Doorgaan">
+                <a href="#">
+                    <h3>Stop-start-doorgaan</h3>
+                </a>
             </article>
-            <article>
-                <img src="assets/stroomschema.svg" alt="Afstudeerschema met deelstappen voor onderzoeken, schrijven en presenteren">
-                <a href="#"><h3>Stroomschema</h3></a>
+            <article class="reflecteren">
+                <img src="assets/stroomschema.svg"
+                    alt="Afstudeerschema met deelstappen voor onderzoeken, schrijven en presenteren">
+                <a href="#">
+                    <h3>Stroomschema</h3>
+                </a>
             </article>
-            <article class="category-quote theme-02"><h2>Welke methodes kan ik gebruiken om een reflectief vakproces visueel te maken?</h2></article>
-            <article>
-                <img src="assets/reflect-on-situation.svg" alt="Persoon wijst naar een scherm met de tekst ‘Mijn presentatie’">
-                <a href="#"><h3>Reflecteren op een situatie</h3></a>
+            <article class="category-quote theme-01">
+                <h2>Welke methodes kan ik gebruiken om een reflectief vakproces visueel te maken?</h2>
             </article>
-            <article>
-                <img src="assets/sketchnote-on-wall.svg" alt="Muurtekening met een titel en genummerde punten rond een centraal beeld">
-                <a href="#"><h3>Sketchnote op de muur</h3></a>
+            <article class="reflecteren">
+                <img src="assets/reflect-on-situation.svg"
+                    alt="Persoon wijst naar een scherm met de tekst ‘Mijn presentatie’">
+                <a href="#">
+                    <h3>Reflecteren op een situatie</h3>
+                </a>
+            </article>
+            <article class="onderzoeken">
+                <img src="assets/sketchnote-on-wall.svg"
+                    alt="Muurtekening met een titel en genummerde punten rond een centraal beeld">
+                <a href="#">
+                    <h3>Sketchnote op de muur</h3>
+                </a>
             </article>
         </section>
     </main>
@@ -228,7 +213,9 @@
                         <li><a href="#">Artikelen</a></li>
                     </ul>
                 </li>
-                <li><h2><a href="#">Inspiratie</a></h2></li>
+                <li>
+                    <h2><a href="#">Inspiratie</a></h2>
+                </li>
                 <li>
                     <h2><a href="#">Over</a></h2>
                     <ul>
@@ -248,4 +235,5 @@
         </div>
     </footer>
 </body>
+
 </html>
