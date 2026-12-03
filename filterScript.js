@@ -1,38 +1,59 @@
 // ------- filter fuction section -------
 const allesBtn = document.getElementById('allesBtn');
 const reflecterenBtn = document.getElementById('reflecterenBtn');
-const  onderzoekenBtn = document.getElementById('onderzoekenBtn');
+const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 
 const articles = document.querySelectorAll('article');
 const categoryTitle = document.querySelectorAll('.category-title')
 const iframes = document.querySelectorAll('iframe')
+const quote = document.querySelectorAll('.category-quote')
 
 // bekijk alles filter
 
+let allesFilter = function () {
+    for (let leng = 0; leng < articles.length; leng++) {
+        articles[leng].classList.remove('hidden');
+    };
 
+    for (let leng = 0; leng < categoryTitle.length; leng++) {
+        categoryTitle[leng].classList.add('hidden');
+    }
+
+    for (let leng = 0; leng < iframes.length; leng++) {
+        iframes[leng].classList.add('hidden');
+    }
+
+        for (let leng = 0; leng < quote.length; leng++) {
+        quote[leng].classList.add('hidden');
+    }
+}
+
+
+
+allesBtn.addEventListener('click', allesFilter);
 
 // reflecteren filter
-let reflecterenFilter = function(){
-    for(let leng = 0; leng < articles.length; leng++){
-        if(articles[leng].classList.contains('reflecteren')){
+let reflecterenFilter = function () {
+    for (let leng = 0; leng < articles.length; leng++) {
+        if (articles[leng].classList.contains('reflecteren')) {
             articles[leng].classList.remove('hidden');
-        }else{
+        } else {
             articles[leng].classList.add('hidden');
         }
     };
 
-    for(let leng = 0; leng < categoryTitle.length; leng++){
-        if(categoryTitle[leng].classList.contains('reflecteren')){
+    for (let leng = 0; leng < categoryTitle.length; leng++) {
+        if (categoryTitle[leng].classList.contains('reflecteren')) {
             categoryTitle[leng].classList.remove('hidden')
-        }else{
+        } else {
             categoryTitle[leng].classList.add('hidden');
         }
     }
 
-    for(let leng = 0; leng < iframes.length; leng++){
-        if(iframes[leng].classList.contains('reflecteren')){
+    for (let leng = 0; leng < iframes.length; leng++) {
+        if (iframes[leng].classList.contains('reflecteren')) {
             iframes[leng].classList.remove('hidden')
-        }else{
+        } else {
             iframes[leng].classList.add('hidden');
         }
     }
@@ -41,27 +62,27 @@ let reflecterenFilter = function(){
 reflecterenBtn.addEventListener('click', reflecterenFilter);
 
 // onderzoeken filter
-let onderzoekenFilter = function(){
-    for(let leng = 0; leng < articles.length; leng++){
-        if(articles[leng].classList.contains('onderzoeken')){
+let onderzoekenFilter = function () {
+    for (let leng = 0; leng < articles.length; leng++) {
+        if (articles[leng].classList.contains('onderzoeken')) {
             articles[leng].classList.remove('hidden');
-        }else{
+        } else {
             articles[leng].classList.add('hidden');
         }
     };
 
-    for(let leng = 0; leng < categoryTitle.length; leng++){
-        if(categoryTitle[leng].classList.contains('onderzoeken')){
+    for (let leng = 0; leng < categoryTitle.length; leng++) {
+        if (categoryTitle[leng].classList.contains('onderzoeken')) {
             categoryTitle[leng].classList.remove('hidden')
-        }else{
+        } else {
             categoryTitle[leng].classList.add('hidden');
         }
     }
 
-    for(let leng = 0; leng < iframes.length; leng++){
-        if(iframes[leng].classList.contains('onderzoeken')){
+    for (let leng = 0; leng < iframes.length; leng++) {
+        if (iframes[leng].classList.contains('onderzoeken')) {
             iframes[leng].classList.remove('hidden')
-        }else{
+        } else {
             iframes[leng].classList.add('hidden');
         }
     }
