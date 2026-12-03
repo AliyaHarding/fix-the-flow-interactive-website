@@ -1,15 +1,13 @@
 // ------- filter fuction section -------
 const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
+const hidden = document.querySelectorAll('.hidden');
 
-const reflecteren = document.getElementsByClassName('reflecteren');
-const onderzoeken = document.getElementsByClassName('onderzoeken');
 
 let reflecterenFilter = function(){
-    if(reflecteren == "reflecteren"){
-        onderzoeken.style.display = "none";
-        reflecteren.style.display = "none";
-    }
+    for(let length = 0; length < 4; length++)
+        hidden[length].classList.remove('hidden')
+
 };
 
 reflecterenBtn.addEventListener('click', reflecterenFilter);
