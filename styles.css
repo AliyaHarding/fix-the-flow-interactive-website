@@ -343,7 +343,7 @@ main {
     }
 
     .hidden {
-        display: none;
+        display: none !important;
     }
 
     /* tekenmethode grid layout */
