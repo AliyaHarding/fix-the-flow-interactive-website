@@ -30,3 +30,4 @@ function updateFilterButton() {
 desktopLayout.addEventListener("change", updateFilterButton);
 window.addEventListener("scroll", updateStickyFilters, { passive: true });
 updateFilterButton();
+
