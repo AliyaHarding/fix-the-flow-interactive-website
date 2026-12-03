@@ -315,36 +315,51 @@ main {
 
     /* tiny adjustments */
     .category-title {
-        background-color: var(--color-theme-01-neutral);
         color: var(--dark-accent);
         padding: 3px;
         margin-bottom: 10px;
     }
 
-    .category-quote h2 {
+    .category-title:nth-of-type(1) {
         background-color: var(--color-theme-01-neutral);
+    }
+
+    .category-title:nth-of-type(2) {
+        background-color: var(--color-theme-02-neutral);
+    }
+
+    .category-quote h2 {
         padding: 5px;
         text-align: center;
         color: var(--dark-accent);
     }
 
+    .category-quote.theme-01 h2 {
+        background-color: var(--color-theme-01-neutral);
+    }
+
+    .category-quote.theme-02 h2 {
+        background-color: var(--color-theme-02-neutral);
+    }
+
     /* tekenmethode grid layout */
-    .tekenmethodes-grid {
+    .category-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
+        margin-bottom: 5rem;
     }
 
-    .tekenmethodes-grid> :nth-child(10n + 7),
-    .tekenmethodes-grid> :nth-child(10n + 10) {
+    .category-grid> :nth-child(10n + 7),
+    .category-grid> :nth-child(10n + 10) {
         grid-column: 1 / -1;
     }
 
-    .tekenmethodes-grid img {
+    .category-grid img {
         width: 100%;
     }
 
-    .tekenmethodes-grid h3 {
+    .category-grid h3 {
         font-size: 15px;
     }
 }
@@ -519,52 +534,52 @@ main {
         }
 
         /* repeat the desktop grid every 12 cards */
-        .tekenmethodes-grid {
+        .category-grid {
             grid-template-columns: repeat(4, minmax(0, 1fr));
             grid-auto-flow: dense;
             gap: 18px;
         }
 
-        .tekenmethodes-grid> :nth-child(n) {
+        .category-grid> :nth-child(n) {
             grid-column: auto;
         }
 
-        .tekenmethodes-grid> :nth-child(12n + 7) {
+        .category-grid> :nth-child(12n + 7) {
             grid-column: 1;
         }
 
-        .tekenmethodes-grid> :nth-child(12n + 8) {
+        .category-grid> :nth-child(12n + 8) {
             grid-column: 2;
         }
 
-        .tekenmethodes-grid> :nth-child(12n + 9) {
+        .category-grid> :nth-child(12n + 9) {
             display: flex;
             flex-direction: column;
             grid-column: 3 / span 2;
             grid-row: span 2;
         }
 
-        .tekenmethodes-grid> :nth-child(12n + 9) img {
+        .category-grid> :nth-child(12n + 9) img {
             flex: 1;
             min-height: 0;
             object-fit: fill;
         }
 
-        .tekenmethodes-grid> :nth-child(12n + 10) {
+        .category-grid> :nth-child(12n + 10) {
             grid-column: span 2;
         }
 
-        .tekenmethodes-grid img {
+        .category-grid img {
             display: block;
         }
 
         /* method card hover styling */
-        .tekenmethodes-grid article:not(.category-quote) {
+        .category-grid article:not(.category-quote) {
             position: relative;
             isolation: isolate;
         }
 
-        .tekenmethodes-grid article:not(.category-quote)::before {
+        .category-grid article:not(.category-quote)::before {
             content: "";
             position: absolute;
             inset: -8px;
@@ -575,29 +590,29 @@ main {
             pointer-events: none;
         }
 
-        .tekenmethodes-grid a,
-        .tekenmethodes-grid h3 {
+        .category-grid a,
+        .category-grid h3 {
             background-color: transparent;
         }
 
-        .tekenmethodes-grid article:not(.category-quote):hover::before,
-        .tekenmethodes-grid article:not(.category-quote):focus-within::before {
+        .category-grid article:not(.category-quote):hover::before,
+        .category-grid article:not(.category-quote):focus-within::before {
             opacity: 1;
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .tekenmethodes-grid article:not(.category-quote)::before {
+            .category-grid article:not(.category-quote)::before {
                 transition: opacity 150ms ease;
             }
         }
 
-        .tekenmethodes-grid a {
+        .category-grid a {
             display: block;
             margin-top: 8px;
             text-decoration: none;
         }
 
-        .tekenmethodes-grid h3 {
+        .category-grid h3 {
             font-size: 16px;
         }
 
@@ -608,9 +623,17 @@ main {
             background-color: var(--color-theme-01-neutral);
         }
 
+        .category-quote.theme-01 {
+            background-color: var(--color-theme-01-neutral);
+        }
+
+        .category-quote.theme-02 {
+            background-color: var(--color-theme-02-neutral);
+        }
+
         .category-quote h2 {
             max-width: 30ch;
-            color: var(--color-neutral-light);
+            color: var(--dark-accent);
             font-size: 20px;
         }
     }
