@@ -1,4 +1,8 @@
 // ------- filter fuction section -------
+// const = Variable
+// allesBtn = variable name
+// document.getElementById('allesBtn') = variable value
+//  getElementByI = function
 const allesBtn = document.getElementById('allesBtn');
 const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
@@ -10,6 +14,8 @@ const quote = document.querySelectorAll('.category-quote')
 
 // bekijk alles filter
 
+// leng < articles.length = operator 
+// allesFilter = function
 let allesFilter = function () {
     for (let leng = 0; leng < articles.length; leng++) {
         articles[leng].classList.remove('hidden');
