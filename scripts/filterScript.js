@@ -3,10 +3,12 @@
 // allesBtn = variable name
 // document.getElementById('allesBtn') = variable value
 //  getElementByI = function
+// Step 1: Select the filter buttons and content from the DOM
 const allesBtn = document.getElementById('allesBtn');
 const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 
+// Collect the page content so each filter can change what is visible.
 const articles = document.querySelectorAll('article');
 const categoryTitle = document.querySelectorAll('.category-title')
 const iframes = document.querySelectorAll('iframe')
@@ -16,7 +18,10 @@ const quote = document.querySelectorAll('.category-quote')
 
 // leng < articles.length = operator 
 // allesFilter = function
+// Show every article and hide the headings, videos, and quotes in the overview.
 let allesFilter = function () {
+    // Step 3: Add or remove the hidden CSS class to show or hide content
+    // Loop through each group so every element gets the right visibility for the overview.
     for (let leng = 0; leng < articles.length; leng++) {
         articles[leng].classList.remove('hidden');
     };
@@ -36,11 +41,16 @@ let allesFilter = function () {
 
 
 
+// Step 2: Run this filter when its button is clicked
 allesBtn.addEventListener('click', allesFilter);
 
 // reflecteren filter
+// Show articles, headings, and videos that belong to Reflecteren.
 let reflecterenFilter = function () {
+    // Step 3: Add or remove the hidden CSS class to show or hide content
+    // Loop through the articles, headings, and videos so each one can be checked for Reflecteren.
     for (let leng = 0; leng < articles.length; leng++) {
+        // Check the article's category class to decide whether to show it.
         if (articles[leng].classList.contains('reflecteren')) {
             articles[leng].classList.remove('hidden');
         } else {
@@ -65,11 +75,16 @@ let reflecterenFilter = function () {
     }
 };
 
+// Step 2: Run this filter when its button is clicked
 reflecterenBtn.addEventListener('click', reflecterenFilter);
 
 // onderzoeken filter
+// Show articles, headings, and videos that belong to Onderzoeken.
 let onderzoekenFilter = function () {
+    // Step 3: Add or remove the hidden CSS class to show or hide content
+    // Loop through the articles, headings, and videos so each one can be checked for Onderzoeken.
     for (let leng = 0; leng < articles.length; leng++) {
+        // Hide articles from other categories so the selected category is easier to browse.
         if (articles[leng].classList.contains('onderzoeken')) {
             articles[leng].classList.remove('hidden');
         } else {
@@ -94,4 +109,5 @@ let onderzoekenFilter = function () {
     }
 };
 
+// Step 2: Run this filter when its button is clicked
 onderzoekenBtn.addEventListener('click', onderzoekenFilter);
