@@ -347,8 +347,14 @@ main {
         margin-bottom: 5rem;
     }
 
-    .category-grid> :nth-child(10n + 7),
-    .category-grid> :nth-child(10n + 10) {
+    .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(10n + 7),
+    .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(10n + 10) {
+        grid-column: 1 / -1;
+    }
+
+    .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(10n + 7 of :where(article:not(.hidden, .category-quote))),
+    .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(10n + 10 of :where(article:not(.hidden, .category-quote))),
+    .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(3 of :where(article:not(.hidden, .category-quote))):nth-last-child(-n + 4 of :where(article:not(.hidden, .category-quote))) {
         grid-column: 1 / -1;
     }
 
@@ -548,33 +554,52 @@ main {
             grid-column: auto;
         }
 
-        .category-grid> :nth-child(12n + 7) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 7) {
             grid-column: 1;
         }
 
-        .category-grid> :nth-child(12n + 8) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 8) {
             grid-column: 2;
         }
 
-        .category-grid> :nth-child(12n + 9) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 9) {
             display: flex;
             flex-direction: column;
             grid-column: 3 / span 2;
             grid-row: span 2;
         }
 
-        .category-grid> :nth-child(12n + 9) img {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 9) img {
             flex: 1;
             min-height: 0;
             object-fit: fill;
         }
 
-        .category-grid> :nth-child(12n + 10) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 10) {
             grid-column: span 2;
         }
 
         .category-grid img {
             display: block;
+        }
+
+        /* Move the featured slot earlier when a filter has fewer cards. */
+        .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(12n + 7 of :where(article:not(.hidden, .category-quote))):nth-last-child(n + 3 of :where(article:not(.hidden, .category-quote))),
+        .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(3 of :where(article:not(.hidden, .category-quote))):nth-last-child(-n + 6 of :where(article:not(.hidden, .category-quote))) {
+            display: flex;
+            flex-direction: column;
+            grid-column: 3 / span 2;
+            grid-row: span 2;
+
+            & img {
+                flex: 1;
+                min-height: 0;
+                object-fit: fill;
+            }
+        }
+
+        .category-grid:where(:has(> article.hidden:not(.category-quote))) > .category-quote {
+            grid-column: span 2;
         }
 
         /* method card hover styling */
