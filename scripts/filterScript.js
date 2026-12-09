@@ -9,6 +9,7 @@ const opVraagBtn = document.getElementById('op-vraagBtn');
 const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 const creatiefBtn = document.getElementById('creatiefBtn');
+const plannenBtn = document.getElementById('plannenBtn');
 
 // Collect the page content so each filter can change what is visible.
 const articles = document.querySelectorAll('article');
@@ -133,3 +134,31 @@ let creatiefFilter = function () {
 
 // Step 2: Run this filter when its button is clicked
 creatiefBtn.addEventListener('click', creatiefFilter);
+
+// plannen filter
+// Show articles and videos that belong to Organiseren en plannen.
+let plannenFilter = function () {
+
+    // Replace the heading text so it matches the selected filter.
+    categoryTitle.textContent = "Organiseren en plannen"
+    // Set the heading background to the CSS color for Organiseren en plannen.
+    categoryTitle.style.backgroundColor = 'var(--color-theme-04-neutral)'
+
+    // Step 3: Add or remove the hidden CSS class to show or hide content
+    // Loop through the articles so each one can be checked for Organiseren en plannen.
+    for (let leng = 0; leng < articles.length; leng++) {
+        // Hide articles from other categories so the selected category is easier to browse.
+        if (articles[leng].classList.contains('plannen')) {
+            articles[leng].classList.remove('hidden');
+        } else {
+            articles[leng].classList.add('hidden');
+        }
+    };
+
+    // Load the Organiseren en plannen video in the shared iframe.
+    categoryVideo.src = 'https://www.youtube.com/embed/KaX4moO99mA?si=7wczYkonNQefqRNH';
+    categoryVideo.classList.remove('hidden');
+};
+
+// Step 2: Run this filter when its button is clicked
+plannenBtn.addEventListener('click', plannenFilter);
