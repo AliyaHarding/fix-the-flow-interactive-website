@@ -10,6 +10,7 @@ const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 const creatiefBtn = document.getElementById('creatiefBtn');
 const plannenBtn = document.getElementById('plannenBtn');
+const lerenBtn = document.getElementById('lerenBtn');
 
 // Collect the page content so each filter can change what is visible.
 const articles = document.querySelectorAll('article');
@@ -162,3 +163,31 @@ let plannenFilter = function () {
 
 // Step 2: Run this filter when its button is clicked
 plannenBtn.addEventListener('click', plannenFilter);
+
+// leren filter
+// Show articles and videos that belong to Leren over anderen.
+let lerenFilter = function () {
+
+    // Replace the heading text so it matches the selected filter.
+    categoryTitle.textContent = "Leren over anderen"
+    // Set the heading background to the CSS color for Leren over anderen.
+    categoryTitle.style.backgroundColor = 'var(--color-theme-06-neutral)'
+
+    // Step 3: Add or remove the hidden CSS class to show or hide content
+    // Loop through the articles so each one can be checked for Leren over anderen.
+    for (let leng = 0; leng < articles.length; leng++) {
+        // Hide articles from other categories so the selected category is easier to browse.
+        if (articles[leng].classList.contains('leren')) {
+            articles[leng].classList.remove('hidden');
+        } else {
+            articles[leng].classList.add('hidden');
+        }
+    };
+
+    // Load the Leren over anderen video in the shared iframe.
+    categoryVideo.src = 'https://www.youtube.com/embed/hMSZTRgLT-o?si=2eyq-nX-g2itVNln';
+    categoryVideo.classList.remove('hidden');
+};
+
+// Step 2: Run this filter when its button is clicked
+lerenBtn.addEventListener('click', lerenFilter);
