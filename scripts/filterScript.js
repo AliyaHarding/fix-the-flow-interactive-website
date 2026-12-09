@@ -25,11 +25,6 @@ let allesFilter = function () {
     for (let leng = 0; leng < articles.length; leng++) {
         articles[leng].classList.remove('hidden');
     };
-
-    for (let leng = 0; leng < categoryTitle.length; leng++) {
-        categoryTitle[leng].classList.add('hidden');
-    }
-
     for (let leng = 0; leng < iframes.length; leng++) {
         iframes[leng].classList.add('hidden');
     }
@@ -58,14 +53,6 @@ let reflecterenFilter = function () {
         }
     };
 
-    for (let leng = 0; leng < categoryTitle.length; leng++) {
-        if (categoryTitle[leng].classList.contains('reflecteren')) {
-            categoryTitle[leng].classList.remove('hidden')
-        } else {
-            categoryTitle[leng].classList.add('hidden');
-        }
-    }
-
     for (let leng = 0; leng < iframes.length; leng++) {
         if (iframes[leng].classList.contains('reflecteren')) {
             iframes[leng].classList.remove('hidden')
@@ -91,14 +78,6 @@ let onderzoekenFilter = function () {
             articles[leng].classList.add('hidden');
         }
     };
-
-    for (let leng = 0; leng < categoryTitle.length; leng++) {
-        if (categoryTitle[leng].classList.contains('onderzoeken')) {
-            categoryTitle[leng].classList.remove('hidden')
-        } else {
-            categoryTitle[leng].classList.add('hidden');
-        }
-    }
 
     for (let leng = 0; leng < iframes.length; leng++) {
         if (iframes[leng].classList.contains('onderzoeken')) {
