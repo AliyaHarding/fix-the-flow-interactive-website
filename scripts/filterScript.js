@@ -5,13 +5,15 @@
 //  getElementByI = function
 // Step 1: Select the filter buttons and content from the DOM
 const allesBtn = document.getElementById('allesBtn');
+const opVraagBtn = document.getElementById('op-vraagBtn');
 const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
+const creatiefBtn = document.getElementById('creatiefBtn');
 
 // Collect the page content so each filter can change what is visible.
 const articles = document.querySelectorAll('article');
 const categoryTitle = document.querySelector('.category-title')
-const iframes = document.querySelectorAll('iframe')
+const categoryVideo = document.querySelector('.category-intro')
 const quote = document.querySelectorAll('.category-quote')
 
 // bekijk alles filter
@@ -29,9 +31,9 @@ let allesFilter = function () {
     for (let leng = 0; leng < articles.length; leng++) {
         articles[leng].classList.remove('hidden');
     };
-    for (let leng = 0; leng < iframes.length; leng++) {
-        iframes[leng].classList.add('hidden');
-    }
+    // Hide the video and clear its source to stop playback.
+    categoryVideo.classList.add('hidden');
+    categoryVideo.removeAttribute('src');
 
     for (let leng = 0; leng < quote.length; leng++) {
         quote[leng].classList.add('hidden');
@@ -42,6 +44,13 @@ let allesFilter = function () {
 
 // Step 2: Run this filter when its button is clicked
 allesBtn.addEventListener('click', allesFilter);
+
+// Step 2: Run the Op vraag filter when its button is clicked
+opVraagBtn.addEventListener('click', function () {
+    // Show the same content as Bekijk alles and set the heading to Op vraag.
+    allesFilter();
+    categoryTitle.textContent = "Op vraag"
+});
 
 // reflecteren filter
 // Show articles, headings, and videos that belong to Reflecteren.
@@ -61,13 +70,9 @@ let reflecterenFilter = function () {
         }
     };
 
-    for (let leng = 0; leng < iframes.length; leng++) {
-        if (iframes[leng].classList.contains('reflecteren')) {
-            iframes[leng].classList.remove('hidden')
-        } else {
-            iframes[leng].classList.add('hidden');
-        }
-    }
+    // Load the Reflecteren video in the shared iframe.
+    categoryVideo.src = 'https://www.youtube.com/embed/UQa9sK42OOM?si=i2ohIZ9D7JKS34dD';
+    categoryVideo.classList.remove('hidden');
 };
 
 // Step 2: Run this filter when its button is clicked
@@ -93,14 +98,38 @@ let onderzoekenFilter = function () {
         }
     };
 
-    for (let leng = 0; leng < iframes.length; leng++) {
-        if (iframes[leng].classList.contains('onderzoeken')) {
-            iframes[leng].classList.remove('hidden')
-        } else {
-            iframes[leng].classList.add('hidden');
-        }
-    }
+    // Load the Onderzoeken video in the shared iframe.
+    categoryVideo.src = 'https://www.youtube.com/embed/yr-rRMElLFg?si=IzRYIHChWqnOD7xo';
+    categoryVideo.classList.remove('hidden');
 };
 
 // Step 2: Run this filter when its button is clicked
 onderzoekenBtn.addEventListener('click', onderzoekenFilter);
+
+// creatief filter
+// Show articles and videos that belong to Creatief.
+let creatiefFilter = function () {
+
+    // Replace the heading text so it matches the selected filter.
+    categoryTitle.textContent = "Creatief denken"
+    // Set the heading background to the CSS color for Creatief.
+    categoryTitle.style.backgroundColor = 'var(--color-theme-03-neutral)'
+
+    // Step 3: Add or remove the hidden CSS class to show or hide content
+    // Loop through the articles and videos so each one can be checked for Creatief.
+    for (let leng = 0; leng < articles.length; leng++) {
+        // Hide articles from other categories so the selected category is easier to browse.
+        if (articles[leng].classList.contains('creatief')) {
+            articles[leng].classList.remove('hidden');
+        } else {
+            articles[leng].classList.add('hidden');
+        }
+    };
+
+    // Hide the video because Creatief has no video source yet.
+    categoryVideo.classList.add('hidden');
+    categoryVideo.removeAttribute('src');
+};
+
+// Step 2: Run this filter when its button is clicked
+creatiefBtn.addEventListener('click', creatiefFilter);
