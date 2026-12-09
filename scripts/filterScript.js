@@ -19,7 +19,9 @@ const quote = document.querySelectorAll('.category-quote')
 // allesFilter = function
 // Show every article and hide the headings, videos, and quotes in the overview.
 let allesFilter = function () {
+    // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Bekijk alles"
+    // Set the heading background to the CSS color for the overview.
     categoryTitle.style.backgroundColor = 'var(--color-neutral-dark)'
 
     // Step 3: Add or remove the hidden CSS class to show or hide content
@@ -44,7 +46,9 @@ allesBtn.addEventListener('click', allesFilter);
 // reflecteren filter
 // Show articles, headings, and videos that belong to Reflecteren.
 let reflecterenFilter = function () {
+    // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Leren over jezelf en reflecteren"
+    // Set the heading background to the CSS color for Reflecteren.
     categoryTitle.style.backgroundColor = 'var(--color-theme-01-neutral)'
     // Step 3: Add or remove the hidden CSS class to show or hide content
     // Loop through the articles, headings, and videos so each one can be checked for Reflecteren.
@@ -73,7 +77,9 @@ reflecterenBtn.addEventListener('click', reflecterenFilter);
 // Show articles, headings, and videos that belong to Onderzoeken.
 let onderzoekenFilter = function () {
 
+    // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Onderzoeken en begrijpen"
+    // Set the heading background to the CSS color for Onderzoeken.
     categoryTitle.style.backgroundColor = 'var(--color-theme-02-neutral)'
 
     // Step 3: Add or remove the hidden CSS class to show or hide content
