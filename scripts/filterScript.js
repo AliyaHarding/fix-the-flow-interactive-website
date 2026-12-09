@@ -10,16 +10,18 @@ const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 
 // Collect the page content so each filter can change what is visible.
 const articles = document.querySelectorAll('article');
-const categoryTitle = document.querySelectorAll('.category-title')
+const categoryTitle = document.querySelector('.category-title')
 const iframes = document.querySelectorAll('iframe')
 const quote = document.querySelectorAll('.category-quote')
 
 // bekijk alles filter
-
 // leng < articles.length = operator 
 // allesFilter = function
 // Show every article and hide the headings, videos, and quotes in the overview.
 let allesFilter = function () {
+    categoryTitle.textContent = "Bekijk alles"
+    categoryTitle.style.backgroundColor = 'var(--color-neutral-dark)'
+
     // Step 3: Add or remove the hidden CSS class to show or hide content
     // Loop through each group so every element gets the right visibility for the overview.
     for (let leng = 0; leng < articles.length; leng++) {
@@ -29,7 +31,7 @@ let allesFilter = function () {
         iframes[leng].classList.add('hidden');
     }
 
-        for (let leng = 0; leng < quote.length; leng++) {
+    for (let leng = 0; leng < quote.length; leng++) {
         quote[leng].classList.add('hidden');
     }
 }
@@ -42,6 +44,8 @@ allesBtn.addEventListener('click', allesFilter);
 // reflecteren filter
 // Show articles, headings, and videos that belong to Reflecteren.
 let reflecterenFilter = function () {
+    categoryTitle.textContent = "Leren over jezelf en reflecteren"
+    categoryTitle.style.backgroundColor = 'var(--color-theme-01-neutral)'
     // Step 3: Add or remove the hidden CSS class to show or hide content
     // Loop through the articles, headings, and videos so each one can be checked for Reflecteren.
     for (let leng = 0; leng < articles.length; leng++) {
@@ -68,6 +72,10 @@ reflecterenBtn.addEventListener('click', reflecterenFilter);
 // onderzoeken filter
 // Show articles, headings, and videos that belong to Onderzoeken.
 let onderzoekenFilter = function () {
+
+    categoryTitle.textContent = "Onderzoeken en begrijpen"
+    categoryTitle.style.backgroundColor = 'var(--color-theme-02-neutral)'
+
     // Step 3: Add or remove the hidden CSS class to show or hide content
     // Loop through the articles, headings, and videos so each one can be checked for Onderzoeken.
     for (let leng = 0; leng < articles.length; leng++) {
