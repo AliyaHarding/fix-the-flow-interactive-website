@@ -126,9 +126,9 @@ let creatiefFilter = function () {
         }
     };
 
-    // Hide the video because Creatief has no video source yet.
-    categoryVideo.classList.add('hidden');
-    categoryVideo.removeAttribute('src');
+    // Load the Creatief denken video in the shared iframe.
+    categoryVideo.src = 'https://www.youtube.com/embed/vC9mJ-GI7xI?si=erybKKYjwH7LctrS';
+    categoryVideo.classList.remove('hidden');
 };
 
 // Step 2: Run this filter when its button is clicked
