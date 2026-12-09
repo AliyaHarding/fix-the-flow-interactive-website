@@ -361,6 +361,13 @@ main {
     }
 }
 
+/* Keep a single visible card in the first column at its normal size. */
+.category-grid > article:nth-child(1 of :not(.hidden)):nth-last-child(1 of :not(.hidden)) {
+    display: block;
+    grid-column: 1;
+    grid-row: auto;
+}
+
 /* DESKTOP MAIN */
 @media (min-width: 1150px) {
     main {
