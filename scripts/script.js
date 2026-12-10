@@ -1,4 +1,4 @@
-const desktopLayout = window.matchMedia("(min-width: 1150px)");
+const desktopLayout = window.matchMedia("(min-width: 900px)");
 const filterButton = document.querySelector(".mobile-filter");
 const filterPopover = document.querySelector("#categories");
 const filterSection = document.querySelector(".filter-section");
