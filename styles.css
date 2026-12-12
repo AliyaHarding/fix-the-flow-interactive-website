@@ -284,33 +284,38 @@ main {
         }
     }
 
+    .fliter-menu .category {
+        border: 2px solid var(--category-color);
+        text-decoration: none;
+    }
+
     .fliter-menu li:nth-of-type(1) .category,
     .fliter-menu li:nth-of-type(2) .category {
-        border: 2px solid var(--color-neutral-dark);
+        --category-color: var(--color-neutral-dark);
     }
 
     .fliter-menu li:nth-of-type(3) .category {
-        border: 2px solid var(--color-theme-01-neutral);
+        --category-color: var(--color-theme-01-neutral);
     }
 
     .fliter-menu li:nth-of-type(4) .category {
-        border: 2px solid var(--color-theme-02-neutral);
+        --category-color: var(--color-theme-02-neutral);
     }
 
     .fliter-menu li:nth-of-type(5) .category {
-        border: 2px solid var(--color-theme-03-neutral);
+        --category-color: var(--color-theme-03-neutral);
     }
 
     .fliter-menu li:nth-of-type(6) .category {
-        border: 2px solid var(--color-theme-04-neutral);
+        --category-color: var(--color-theme-04-neutral);
     }
 
     .fliter-menu li:nth-of-type(7) .category {
-        border: 2px solid var(--color-theme-05-neutral);
+        --category-color: var(--color-theme-05-neutral);
     }
 
     .fliter-menu li:nth-of-type(8) .category {
-        border: 2px solid var(--color-theme-06-neutral);
+        --category-color: var(--color-theme-06-neutral);
     }
 
     /* tiny adjustments */
@@ -347,14 +352,14 @@ main {
         margin-bottom: 5rem;
     }
 
-    .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(10n + 7),
-    .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(10n + 10) {
+    .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(10n + 7),
+    .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(10n + 10) {
         grid-column: 1 / -1;
     }
 
-    .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(10n + 7 of :where(article:not(.hidden, .category-quote))),
-    .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(10n + 10 of :where(article:not(.hidden, .category-quote))),
-    .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(3 of :where(article:not(.hidden, .category-quote))):nth-last-child(-n + 4 of :where(article:not(.hidden, .category-quote))) {
+    .category-grid:where(:has(> article.hidden:not(.category-quote)))> :nth-child(10n + 7 of :where(article:not(.hidden, .category-quote))),
+    .category-grid:where(:has(> article.hidden:not(.category-quote)))> :nth-child(10n + 10 of :where(article:not(.hidden, .category-quote))),
+    .category-grid:where(:has(> article.hidden:not(.category-quote)))> :nth-child(3 of :where(article:not(.hidden, .category-quote))):nth-last-child(-n + 4 of :where(article:not(.hidden, .category-quote))) {
         grid-column: 1 / -1;
     }
 
@@ -368,7 +373,7 @@ main {
 }
 
 /* Keep a single visible card in the first column at its normal size. */
-.category-grid > article:nth-child(1 of :not(.hidden)):nth-last-child(1 of :not(.hidden)) {
+.category-grid>article:nth-child(1 of :not(.hidden)):nth-last-child(1 of :not(.hidden)) {
     display: block;
     grid-column: 1;
     grid-row: auto;
@@ -498,33 +503,9 @@ main {
             aspect-ratio: 1;
         }
 
-        .fliter-menu:not(:popover-open) li:nth-of-type(n + 3) .category {
-            text-decoration: underline;
+        .fliter-menu:not(:popover-open) .category.is-active {
+            text-decoration: underline var(--category-color);
             text-underline-offset: 2px;
-        }
-
-        .fliter-menu:not(:popover-open) li:nth-of-type(3) .category {
-            text-decoration-color: var(--color-theme-01-neutral);
-        }
-
-        .fliter-menu:not(:popover-open) li:nth-of-type(4) .category {
-            text-decoration-color: var(--color-theme-02-neutral);
-        }
-
-        .fliter-menu:not(:popover-open) li:nth-of-type(5) .category {
-            text-decoration-color: var(--color-theme-03-neutral);
-        }
-
-        .fliter-menu:not(:popover-open) li:nth-of-type(6) .category {
-            text-decoration-color: var(--color-theme-04-neutral);
-        }
-
-        .fliter-menu:not(:popover-open) li:nth-of-type(7) .category {
-            text-decoration-color: var(--color-theme-05-neutral);
-        }
-
-        .fliter-menu:not(:popover-open) li:nth-of-type(8) .category {
-            text-decoration-color: var(--color-theme-06-neutral);
         }
 
         .category-title {
@@ -556,28 +537,28 @@ main {
             grid-column: auto;
         }
 
-        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 7) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(12n + 7) {
             grid-column: 1;
         }
 
-        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 8) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(12n + 8) {
             grid-column: 2;
         }
 
-        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 9) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(12n + 9) {
             display: flex;
             flex-direction: column;
             grid-column: 3 / span 2;
             grid-row: span 2;
         }
 
-        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 9) img {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(12n + 9) img {
             flex: 1;
             min-height: 0;
             object-fit: fill;
         }
 
-        .category-grid:where(:not(:has(> article.hidden:not(.category-quote)))) > :nth-child(12n + 10) {
+        .category-grid:where(:not(:has(> article.hidden:not(.category-quote))))> :nth-child(12n + 10) {
             grid-column: span 2;
         }
 
@@ -586,8 +567,8 @@ main {
         }
 
         /* Move the featured slot earlier when a filter has fewer cards. */
-        .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(12n + 7 of :where(article:not(.hidden, .category-quote))):nth-last-child(n + 3 of :where(article:not(.hidden, .category-quote))),
-        .category-grid:where(:has(> article.hidden:not(.category-quote))) > :nth-child(3 of :where(article:not(.hidden, .category-quote))):nth-last-child(-n + 6 of :where(article:not(.hidden, .category-quote))) {
+        .category-grid:where(:has(> article.hidden:not(.category-quote)))> :nth-child(12n + 7 of :where(article:not(.hidden, .category-quote))):nth-last-child(n + 3 of :where(article:not(.hidden, .category-quote))),
+        .category-grid:where(:has(> article.hidden:not(.category-quote)))> :nth-child(3 of :where(article:not(.hidden, .category-quote))):nth-last-child(-n + 6 of :where(article:not(.hidden, .category-quote))) {
             display: flex;
             flex-direction: column;
             grid-column: 3 / span 2;
@@ -600,7 +581,7 @@ main {
             }
         }
 
-        .category-grid:where(:has(> article.hidden:not(.category-quote))) > .category-quote {
+        .category-grid:where(:has(> article.hidden:not(.category-quote)))>.category-quote {
             grid-column: span 2;
         }
 

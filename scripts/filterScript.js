@@ -11,6 +11,7 @@ const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 const creatiefBtn = document.getElementById('creatiefBtn');
 const plannenBtn = document.getElementById('plannenBtn');
 const lerenBtn = document.getElementById('lerenBtn');
+let activeFilterButton = allesBtn;
 
 // Collect the page content so each filter can change what is visible.
 const articles = document.querySelectorAll('article');
@@ -45,10 +46,18 @@ let allesFilter = function () {
 
 
 // Step 2: Run this filter when its button is clicked
-allesBtn.addEventListener('click', allesFilter);
+allesBtn.addEventListener('click', function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = allesBtn;
+    allesBtn.classList.add('is-active');
+    allesFilter();
+});
 
 // Step 2: Run the Op vraag filter when its button is clicked
 opVraagBtn.addEventListener('click', function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = opVraagBtn;
+    opVraagBtn.classList.add('is-active');
     // Show the same content as Bekijk alles and set the heading to Op vraag.
     allesFilter();
     categoryTitle.textContent = "Op vraag"
@@ -57,7 +66,11 @@ opVraagBtn.addEventListener('click', function () {
 // reflecteren filter
 // Show articles, headings, and videos that belong to Reflecteren.
 let reflecterenFilter = function () {
-    // Replace the heading text so it matches the selected filter.
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = reflecterenBtn;
+    reflecterenBtn.classList.add('is-active');
+
+        // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Leren over jezelf en reflecteren"
     // Set the heading background to the CSS color for Reflecteren.
     categoryTitle.style.backgroundColor = 'var(--color-theme-01-neutral)'
@@ -83,12 +96,14 @@ reflecterenBtn.addEventListener('click', reflecterenFilter);
 // onderzoeken filter
 // Show articles, headings, and videos that belong to Onderzoeken.
 let onderzoekenFilter = function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = onderzoekenBtn;
+    onderzoekenBtn.classList.add('is-active');
 
     // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Onderzoeken en begrijpen"
     // Set the heading background to the CSS color for Onderzoeken.
     categoryTitle.style.backgroundColor = 'var(--color-theme-02-neutral)'
-
     // Step 3: Add or remove the hidden CSS class to show or hide content
     // Loop through the articles, headings, and videos so each one can be checked for Onderzoeken.
     for (let leng = 0; leng < articles.length; leng++) {
@@ -111,6 +126,9 @@ onderzoekenBtn.addEventListener('click', onderzoekenFilter);
 // creatief filter
 // Show articles and videos that belong to Creatief.
 let creatiefFilter = function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = creatiefBtn;
+    creatiefBtn.classList.add('is-active');
 
     // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Creatief denken"
@@ -139,6 +157,9 @@ creatiefBtn.addEventListener('click', creatiefFilter);
 // plannen filter
 // Show articles and videos that belong to Organiseren en plannen.
 let plannenFilter = function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = plannenBtn;
+    plannenBtn.classList.add('is-active');
 
     // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Organiseren en plannen"
@@ -167,6 +188,9 @@ plannenBtn.addEventListener('click', plannenFilter);
 // leren filter
 // Show articles and videos that belong to Leren over anderen.
 let lerenFilter = function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = lerenBtn;
+    lerenBtn.classList.add('is-active');
 
     // Replace the heading text so it matches the selected filter.
     categoryTitle.textContent = "Leren over anderen"
