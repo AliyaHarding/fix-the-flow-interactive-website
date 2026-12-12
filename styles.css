@@ -397,6 +397,57 @@ main {
 }
 
 /* DESKTOP MAIN */
+@media (width < 900px) and (height < 800px) {
+    #categories:popover-open {
+        display: grid;
+        gap: 4px;
+        width: min(390px, calc(100% - 20px));
+        max-height: calc(100dvh - 20px);
+        padding: 8px;
+    }
+
+    #categories > button {
+        justify-self: end;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        padding: 0;
+    }
+
+    #categories .category {
+        flex: 1;
+        min-height: 44px;
+        margin: 0;
+        padding: 4px 8px;
+        text-align: left;
+    }
+
+    #categories .category img {
+        flex: none;
+        width: 32px;
+        height: auto;
+    }
+}
+
+@media (width < 900px) and (height < 520px) {
+    #categories:popover-open {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #categories > button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (width >= 520px) and (width < 900px) and (height < 350px) {
+    #categories:popover-open {
+        width: min(720px, calc(100% - 20px));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 @media (min-width: 900px) {
     main {
         padding-inline: 10.35%;
