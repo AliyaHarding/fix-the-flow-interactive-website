@@ -353,10 +353,6 @@ main {
         background-color: var(--color-theme-01-neutral);
     }
 
-    .category-quote.theme-02 h2 {
-        background-color: var(--color-theme-02-neutral);
-    }
-
     .hidden {
         display: none !important;
     }
@@ -519,14 +515,9 @@ main {
             visibility: visible;
         }
 
-        .filter-section.is-hidden:not(:focus-within) {
-            transform: translateY(-100%);
-            visibility: hidden;
-        }
-
         @media (prefers-reduced-motion: no-preference) {
             .filter-section {
-                transition: max-height 200ms ease, transform 200ms ease, visibility 200ms;
+                transition: max-height 200ms ease, visibility 200ms;
             }
         }
 
@@ -588,7 +579,6 @@ main {
         }
 
         .category-title {
-            clear: left;
             margin-bottom: 18px;
             padding: 10px 15px;
             color: var(--dark-accent);
@@ -716,10 +706,6 @@ main {
 
         .category-quote.theme-01 {
             background-color: var(--color-theme-01-neutral);
-        }
-
-        .category-quote.theme-02 {
-            background-color: var(--color-theme-02-neutral);
         }
 
         .category-quote h2 {
