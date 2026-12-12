@@ -184,6 +184,10 @@ main {
         margin-bottom: 10px;
     }
 
+    .breadcrumbs a {
+        text-decoration: underline;
+    }
+
     .breadcrumbs ul>li:not(:last-child)::after {
         content: ">";
         color: var(--darkBlue);
@@ -455,7 +459,6 @@ main {
 
         .breadcrumbs a {
             font-size: 16px;
-            text-decoration: none;
         }
 
         .breadcrumbs ul>li:not(:last-child)::after {
