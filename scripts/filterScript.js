@@ -19,6 +19,16 @@ const categoryTitle = document.querySelector('.category-title')
 const categoryVideo = document.querySelector('.category-intro')
 const quote = document.querySelectorAll('.category-quote')
 
+// Select the mobile filter buttons.
+const mobileAllesBtn = document.getElementById('mobile-allesBtn');
+const mobileOpVraagBtn = document.getElementById('mobile-op-vraagBtn');
+const mobileReflecterenBtn = document.getElementById('mobile-reflecterenBtn');
+const mobileOnderzoekenBtn = document.getElementById('mobile-onderzoekenBtn');
+const mobileCreatiefBtn = document.getElementById('mobile-creatiefBtn');
+const mobilePlannenBtn = document.getElementById('mobile-plannenBtn');
+const mobileLerenBtn = document.getElementById('mobile-lerenBtn');
+
+
 // bekijk alles filter
 // leng < articles.length = operator 
 // allesFilter = function
@@ -46,22 +56,26 @@ let allesFilter = function () {
 
 
 // Step 2: Run this filter when its button is clicked
-allesBtn.addEventListener('click', function () {
+function selectAllesFilter() {
     activeFilterButton.classList.remove('is-active');
     activeFilterButton = allesBtn;
     allesBtn.classList.add('is-active');
     allesFilter();
-});
+}
+
+allesBtn.addEventListener('click', selectAllesFilter);
 
 // Step 2: Run the Op vraag filter when its button is clicked
-opVraagBtn.addEventListener('click', function () {
+function opVraagFilter() {
     activeFilterButton.classList.remove('is-active');
     activeFilterButton = opVraagBtn;
     opVraagBtn.classList.add('is-active');
     // Show the same content as Bekijk alles and set the heading to Op vraag.
     allesFilter();
     categoryTitle.textContent = "Op vraag"
-});
+}
+
+opVraagBtn.addEventListener('click', opVraagFilter);
 
 // reflecteren filter
 // Show articles, headings, and videos that belong to Reflecteren.
@@ -215,3 +229,13 @@ let lerenFilter = function () {
 
 // Step 2: Run this filter when its button is clicked
 lerenBtn.addEventListener('click', lerenFilter);
+
+
+// Run the matching filter when a mobile button is clicked.
+mobileAllesBtn.addEventListener('click', selectAllesFilter);
+mobileOpVraagBtn.addEventListener('click', opVraagFilter);
+mobileReflecterenBtn.addEventListener('click', reflecterenFilter);
+mobileOnderzoekenBtn.addEventListener('click', onderzoekenFilter);
+mobileCreatiefBtn.addEventListener('click', creatiefFilter);
+mobilePlannenBtn.addEventListener('click', plannenFilter);
+mobileLerenBtn.addEventListener('click', lerenFilter);

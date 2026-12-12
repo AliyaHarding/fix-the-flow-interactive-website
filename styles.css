@@ -195,6 +195,14 @@ main {
     }
 
     /* search bar styling */
+    .search-row {
+        display: block;
+    }
+
+    .desktop-filter {
+        display: none;
+    }
+
     fieldset {
         display: flex;
         gap: 10px;
@@ -218,27 +226,36 @@ main {
     }
 
     /* mobile filters styling */
-    .filter-section {
+    .mobile-filter-section {
         display: contents;
     }
 
-    .mobile-filter {
-        display: grid;
+    .filter-section {
+        display: none;
+    }
+
+    .mobile-filter,
+    .desktop-filter {
         place-items: center;
         width: 60px;
         height: 60px;
-        margin: -60px 5% 0 auto;
         border-radius: 50%;
         background-color: var(--dark-accent);
         border: none;
         padding: 0;
+    }
+
+    .mobile-filter {
+        display: grid;
+        margin: -60px 5% 0 auto;
         /* Sticky positioning keeps the button inside main, above the footer. */
         position: sticky;
         top: calc(100dvh - 85px);
         z-index: 1;
     }
 
-    .mobile-filter img {
+    .mobile-filter img,
+    .desktop-filter img {
         background-color: transparent;
         width: 20px;
     }
@@ -399,11 +416,19 @@ main {
         }
 
         /* search bar styling */
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
         fieldset {
+            flex: 1;
             gap: 15px;
             min-width: 0;
             height: 50px;
-            margin: 0 0 48px;
+            margin: 0;
             padding: 0 18px;
             border: 1px solid var(--color-neutral-normal);
         }
@@ -428,14 +453,19 @@ main {
 
         /* desktop category row */
         .filter-section {
-            display: flow-root;
+            display: block;
+            max-height: 0;
+            overflow: hidden;
+            visibility: hidden;
             position: sticky;
             top: 0;
             z-index: 2;
-            min-height: 155px;
-            margin-bottom: 42px;
-            padding-top: 8px;
             background-color: var(--light-accent);
+        }
+
+        .filter-section.is-open {
+            max-height: 250px;
+            visibility: visible;
         }
 
         .filter-section.is-hidden:not(:focus-within) {
@@ -445,42 +475,40 @@ main {
 
         @media (prefers-reduced-motion: no-preference) {
             .filter-section {
-                transition: transform 200ms ease, visibility 200ms;
+                transition: max-height 200ms ease, transform 200ms ease, visibility 200ms;
             }
         }
 
-        .mobile-filter {
-            position: static;
-            float: left;
-            width: 64px;
-            height: 64px;
-            margin: 0;
+        .mobile-filter-section,
+        #categories {
+            display: none;
         }
 
-        .mobile-filter img {
-            width: 24px;
+        .desktop-filter {
+            display: grid;
+            cursor: pointer;
         }
 
-        .fliter-menu:not(:popover-open) {
+        #desktop-categories {
             display: grid;
             grid-template-columns: repeat(8, minmax(0, 1fr));
             position: static;
             width: auto;
             height: auto;
-            min-height: 155px;
+            min-height: 0;
             max-width: none;
             max-height: none;
-            margin: 0 0 0 80px;
+            margin: 0;
             padding: 0;
             border: none;
-            overflow: visible;
+            overflow: hidden;
         }
 
-        .fliter-menu:not(:popover-open)>button {
-            display: none;
+        #desktop-categories li {
+            padding: 8px 0 24px;
         }
 
-        .fliter-menu:not(:popover-open) li .category {
+        #desktop-categories li .category {
             flex-direction: column;
             gap: 14px;
             width: 100%;
@@ -496,14 +524,14 @@ main {
             cursor: pointer;
         }
 
-        .fliter-menu:not(:popover-open) .category img {
+        #desktop-categories .category img {
             width: 76px;
             max-width: 100%;
             height: auto;
             aspect-ratio: 1;
         }
 
-        .fliter-menu:not(:popover-open) .category.is-active {
+        #desktop-categories .category.is-active {
             text-decoration: underline var(--category-color);
             text-underline-offset: 2px;
         }
