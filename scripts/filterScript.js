@@ -10,6 +10,7 @@ const reflecterenBtn = document.getElementById('reflecterenBtn');
 const onderzoekenBtn = document.getElementById('onderzoekenBtn');
 const creatiefBtn = document.getElementById('creatiefBtn');
 const plannenBtn = document.getElementById('plannenBtn');
+const communicerenBtn = document.getElementById('communicerenBtn');
 const lerenBtn = document.getElementById('lerenBtn');
 let activeFilterButton = allesBtn;
 
@@ -26,6 +27,7 @@ const mobileReflecterenBtn = document.getElementById('mobile-reflecterenBtn');
 const mobileOnderzoekenBtn = document.getElementById('mobile-onderzoekenBtn');
 const mobileCreatiefBtn = document.getElementById('mobile-creatiefBtn');
 const mobilePlannenBtn = document.getElementById('mobile-plannenBtn');
+const mobileCommunicerenBtn = document.getElementById('mobile-communicerenBtn');
 const mobileLerenBtn = document.getElementById('mobile-lerenBtn');
 
 
@@ -199,6 +201,29 @@ let plannenFilter = function () {
 // Step 2: Run this filter when its button is clicked
 plannenBtn.addEventListener('click', plannenFilter);
 
+// Show articles and the video for Communiceren en presenteren.
+let communicerenFilter = function () {
+    activeFilterButton.classList.remove('is-active');
+    activeFilterButton = communicerenBtn;
+    communicerenBtn.classList.add('is-active');
+
+    categoryTitle.textContent = "Communiceren en presenteren"
+    categoryTitle.style.backgroundColor = 'var(--color-theme-05-neutral)'
+
+    for (let leng = 0; leng < articles.length; leng++) {
+        if (articles[leng].classList.contains('communiceren')) {
+            articles[leng].classList.remove('hidden');
+        } else {
+            articles[leng].classList.add('hidden');
+        }
+    };
+
+    categoryVideo.src = 'https://www.youtube.com/embed/r51hdmjgJNw?si=7ufxZsC0UUsNL8JN';
+    categoryVideo.classList.remove('hidden');
+};
+
+communicerenBtn.addEventListener('click', communicerenFilter);
+
 // leren filter
 // Show articles and videos that belong to Leren over anderen.
 let lerenFilter = function () {
@@ -238,4 +263,5 @@ mobileReflecterenBtn.addEventListener('click', reflecterenFilter);
 mobileOnderzoekenBtn.addEventListener('click', onderzoekenFilter);
 mobileCreatiefBtn.addEventListener('click', creatiefFilter);
 mobilePlannenBtn.addEventListener('click', plannenFilter);
+mobileCommunicerenBtn.addEventListener('click', communicerenFilter);
 mobileLerenBtn.addEventListener('click', lerenFilter);
