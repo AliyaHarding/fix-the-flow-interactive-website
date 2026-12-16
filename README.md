@@ -4,9 +4,9 @@ Ontwerp en maak een interactieve website voor een opdrachtgever.
 
 De instructie vind je in: [WIKI](https://github.com/fdnd-task/fix-the-flow-interactive-website/wiki)
 
-# Titel
+# Sprint 5 Visual Thinking Interactive elements
 <!-- Geef je project een titel en schrijf in één zin wat het is -->
-
+For
 ## Beschrijving
 <!-- In de Beschrijving staat hoe je project er uit ziet, hoe het werkt en wat je er mee kan. -->
 <!-- Voeg een mooie poster visual toe 📸 -->
