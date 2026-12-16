@@ -305,9 +305,16 @@ main {
         }
     }
 
-    .fliter-menu .category {
-        border: 2px solid var(--category-color);
-        text-decoration: none;
+    .mobile-filter-section .category {
+        border: none;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+        text-decoration: underline var(--category-color) 2px;
+        text-underline-offset: 3px;
+
+        img {
+            width: 80px;
+        }
     }
 
     .fliter-menu li:nth-of-type(1) .category,
@@ -426,7 +433,7 @@ main {
 
     #categories .category img {
         flex: none;
-        width: 32px;
+        width: 52px;
         height: auto;
     }
 }
